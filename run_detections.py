@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, "src")
-from anomaly import FEATURES, score_logins
+from anomaly import score_logins
 from load_db import build_database
 
 DAY = 86400
