@@ -1,6 +1,6 @@
 # Login Attack Detection
 
-Finding five kinds of account attack in 30 days of login logs, using four SQL rules and one machine learning model. All 25 hidden attacks are caught. Getting there produces 118 alerts, and 84 of them are false, which turned out to be the more interesting result.
+Finding five kinds of account attack in 30 days of login logs, using four SQL rules and one machine learning model. All 25 hidden attacks are caught. Getting there produces 113 alerts, and 79 of them are false, which turned out to be the more interesting result.
 
 ## Why I built this
 
@@ -42,7 +42,7 @@ Alert quality:
 | Brute force rule | 6 | 6 | 0 | 100% |
 | Password spray rule | 4 | 4 | 0 | 100% |
 | Unknown source spike | 5 | 5 | 0 | 100% |
-| Impossible travel | 24 | 12 | 12 | 50% |
+| Impossible travel | 19 | 12 | 7 | 63% |
 | Anomaly model | 79 | 7 | 72 | 9% |
 
 ![Failed logins per hour](outputs/failed_logins_timeline.png)
@@ -53,7 +53,7 @@ Alert quality:
 
 **Slow credential stuffing hides from per-address rules.** No single address made more than 7 attempts over those 10 hours, so the first two rules saw nothing. What worked was grouping every address the company had never seen a successful login from, and counting how many different accounts they failed against each hour. In the clean period that number should almost always zero.
 
-**Stolen passwords leave no failures at all.** The takeovers and the off-hours admin logins have no failed attempts. Impossible travel catches the foreign ones and it also flags people coming home from trips. Half its alerts are false, and every false one is a real employee on a real flight which a travel calendar or a VPN list would fix most of that.
+**Stolen passwords leave no failures at all.** The takeovers and the off-hours admin logins have no failed attempts. Impossible travel catches the foreign ones, and it also flags people on work trips. My first version had 12 false alerts out of 24, and I assumed they were all travelers. When I went through them, six were not travel at all: they were the account owner logging in at home right after an attacker had logged in from abroad, counted as a second alert. Grouping each alert by account and country pair, in either direction, puts the trip out and the trip back into one alert, and 7 of the 19 alerts are now false. Five are employees on work trips, which a travel calendar or a VPN list would fix. The other two are owners logging in at home right after a sprayed password was used abroad. The rule missed the attacker's login and only fired on the way back, so the scoring counts them as false even though they point at a break-in.
 
 **The machine learning model is the weakest detector.** It is the only thing that caught the off-hours admin logins, where the country is right and the password is right. But 72 of its 79 alerts are false. Most are people are just logging in from a different address at a slightly odd hour.
 
@@ -65,7 +65,7 @@ Looking at what it actually caught, a plain rule would probably do the same job 
 
 1. **Brute force** (`sql/01_brute_force.sql`). A sliding 10-minute window using `COUNT(*) OVER (... RANGE BETWEEN 600 PRECEDING AND CURRENT ROW)`. Flags 20 or more failures for the same address and account.
 2. **Password spraying** (`sql/02_password_spray.sql`). One address failing against 15 or more different accounts in an hour.
-3. **Impossible travel** (`sql/03_impossible_travel.sql`). Uses `LAG` to compare each successful login with the same user's previous one and flags it if the distance between the two countries divided by the time gap is over 900 km/h.
+3. **Impossible travel** (`sql/03_impossible_travel.sql`). Uses `LAG` to compare each successful login with the same user's previous one and flags it if the distance between the two countries divided by the time gap is over 900 km/h. Alerts are grouped by account and country pair, so a round trip is one alert.
 4. **Unknown source spike** (`sql/04_unknown_source_spike.sql`). Hourly count of accounts with failures from never-seen addresses, compared with the baseline mean and variance.
 5. **Anomaly model** (`src/anomaly.py`). An Isolation Forest on successful logins with six features, each measured against that user's own history: new address, new country, how rare the hour is for them, admin flag, how many accounts that address touched in the last day, and the user's failures in the last hour.
 

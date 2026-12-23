@@ -84,30 +84,25 @@ brute_force,198.18.228.163 > sam.price,92,92,BF-6,True
 brute_force,198.18.252.192 > toni.klein,135,135,BF-3,True
 brute_force,198.18.72.123 > cameron.olsen,170,170,BF-4,True
 brute_force,198.19.68.126 > kai.silva,127,127,BF-2,True
-impossible_travel,alex.kim US>MX,1,1,PS-3,True
-impossible_travel,avery.price MX>US,1,0,,False
-impossible_travel,avery.price US>MX,1,1,CS-1,True
-impossible_travel,cameron.walker US>SG,1,0,,False
-impossible_travel,casey.novak US>ZA,1,0,,False
-impossible_travel,dana.brown NL>US,1,0,,False
-impossible_travel,dana.brown US>NL,1,1,TO-4,True
-impossible_travel,dana.young US>NL,1,1,CS-1,True
-impossible_travel,eli.moore US>MX,1,1,TO-1,True
-impossible_travel,eli.olsen CA>NL,1,1,TO-8,True
-impossible_travel,frankie.owens BR>US,1,0,,False
-impossible_travel,harper.owens US>VN,1,1,TO-7,True
-impossible_travel,jesse.cohen US>VN,1,1,TO-2,True
-impossible_travel,kai.kim US>VN,3,0,,False
-impossible_travel,kai.kim US>ZA,1,1,PS-1,True
-impossible_travel,kai.kim VN>US,3,0,,False
-impossible_travel,lee.evans ZA>US,1,0,,False
-impossible_travel,morgan.ito NL>US,1,0,,False
-impossible_travel,morgan.ito US>NL,1,1,TO-6,True
-impossible_travel,morgan.silva IN>ZA,1,1,TO-5,True
-impossible_travel,noel.owens US>ZA,1,1,TO-3,True
-impossible_travel,noel.owens ZA>US,1,0,,False
-impossible_travel,sky.price RO>US,4,0,,False
-impossible_travel,wes.novak US>JP,1,0,,False
+impossible_travel,alex.kim MX-US,1,1,PS-3,True
+impossible_travel,avery.price MX-US,2,1,CS-1,True
+impossible_travel,cameron.walker SG-US,1,0,,False
+impossible_travel,casey.novak US-ZA,1,0,,False
+impossible_travel,dana.brown NL-US,2,1,TO-4,True
+impossible_travel,dana.young NL-US,1,1,CS-1,True
+impossible_travel,eli.moore MX-US,1,1,TO-1,True
+impossible_travel,eli.olsen CA-NL,1,1,TO-8,True
+impossible_travel,frankie.owens BR-US,1,0,,False
+impossible_travel,harper.owens US-VN,1,1,TO-7,True
+impossible_travel,jesse.cohen US-VN,1,1,TO-2,True
+impossible_travel,kai.kim US-VN,6,0,,False
+impossible_travel,kai.kim US-ZA,1,1,PS-1,True
+impossible_travel,lee.evans US-ZA,1,0,,False
+impossible_travel,morgan.ito NL-US,2,1,TO-6,True
+impossible_travel,morgan.silva IN-ZA,1,1,TO-5,True
+impossible_travel,noel.owens US-ZA,2,1,TO-3,True
+impossible_travel,sky.price RO-US,4,0,,False
+impossible_travel,wes.novak JP-US,1,0,,False
 password_spray,198.18.103.210,188,188,PS-3,True
 password_spray,198.18.32.95,167,167,PS-1,True
 password_spray,198.19.228.124,105,105,PS-2,True
