@@ -20,7 +20,7 @@ FEATURES = ["new_ip", "new_country", "hour_rarity", "is_admin", "ip_accounts_24h
 
 def build_features(events, users, profile_end, score_from):
     """One row per successful login on or after score_from, described relative to the user's profile."""
-    events = events.sort_values("ts_epoch").reset_index(drop=True)
+    events = events.sort_values("ts_epoch", kind="stable").reset_index(drop=True)
     events["hour"] = (events["ts_epoch"] // 3600) % 24
 
     profile = events[(events["ts_epoch"] < profile_end) & (events["result"] == "SUCCESS")]
